@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Images } from "lucide-react";
 import { useState } from "react";
 
 export type GalleryTile = { thumb: string; medium: string; full: string; alt: string; caption?: string };
@@ -89,5 +90,23 @@ export function GalleryTabs({ groups }: { groups: GalleryGroup[] }) {
         })}
       </ul>
     </div>
+  );
+}
+
+/** The mosaic's outline, shown until the first photos are uploaded. */
+export function GalleryPlaceholder() {
+  const total = 5;
+  return (
+    <ul className="grid auto-rows-[9rem] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[12rem] sm:gap-4 lg:auto-rows-[14rem] lg:grid-cols-4">
+      {Array.from({ length: total }, (_, i) => (
+        <li
+          key={i}
+          className={`${shapeFor(i, total).span} relative grid place-items-center overflow-hidden rounded-2xl border border-dashed border-line bg-glass`}
+        >
+          <Images className="size-8 text-foreground/25" strokeWidth={1.2} aria-hidden="true" />
+          {i === 0 && <span className="absolute bottom-4 left-4 text-sm text-muted">Gym photos coming soon</span>}
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -46,4 +46,4 @@ The team (owner and coaches), the gallery and notices are managed in the CRM adm
 | `CRM_API_URL` | `https://api.neelkanthgym.in` |
 | `CRM_WEBSITE_KEY` | the shared key configured as `WEBSITE_API_KEY` on the CRM server |
 
-The key is sent in the `X-Website-Key` header from the server and never reaches the browser. Pages refresh from the CRM about once a minute. If either variable is missing or the CRM cannot be reached, the site falls back to the team in `src/lib/gym.ts` and hides the gallery and notices.
+The key is sent in the `X-Website-Key` header from the server and never reaches the browser. Notices are read fresh on every visit; the team and gallery refresh about once a minute. If either variable is missing or the CRM cannot be reached, the site falls back to the team in `src/lib/gym.ts` and hides the gallery and notices.

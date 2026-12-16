@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -19,7 +20,7 @@ import {
   Rocket,
   Zap,
 } from "lucide-react";
-import { GallerySection, NoticeBanner, TeamSection } from "@/components/crm-sections";
+import { GallerySection, NoticeBoard, TeamSection } from "@/components/crm-sections";
 import { BranchMap, Header, MemberApp, Motion, Programs, ScheduleTabs } from "@/components/site-client";
 import { Footer } from "@/components/footer";
 import { Testimonials } from "@/components/testimonials";
@@ -123,7 +124,6 @@ export default function Home() {
       <Motion />
       <Header />
       <main id="main-content">
-        <NoticeBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -247,6 +247,10 @@ export default function Home() {
             </div>
           </div>
 
+          <Suspense fallback={null}>
+            <NoticeBoard />
+          </Suspense>
+
           <div className="overflow-hidden bg-accent py-3 text-black" aria-hidden="true">
             <div className="marquee font-heading text-2xl font-bold tracking-wide uppercase sm:text-3xl">
               {[0, 1].map((k) => (
@@ -321,6 +325,7 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <GallerySection />
         </section>
 
         <section id="trainers" className={`${wrap} pt-2 pb-16 lg:pb-20`}>
@@ -343,8 +348,6 @@ export default function Home() {
           </div>
           <TeamSection />
         </section>
-
-        <GallerySection />
 
         <section
           id="programs"

@@ -1,8 +1,9 @@
+import type React from "react";
 import Image from "next/image";
 import { Megaphone, UserRound } from "lucide-react";
-import { GalleryTabs, type GalleryGroup, type GalleryTile } from "@/components/gallery-client";
+import { GalleryPlaceholder, GalleryTabs, type GalleryGroup, type GalleryTile } from "@/components/gallery-client";
 import { TrainerGrid } from "@/components/site-client";
-import { heading, SectionLabel, serif, wrap } from "@/components/ui";
+import { serif } from "@/components/ui";
 import { branches, ownerPhoto } from "@/lib/gym";
 import { getGallery, getNotices, getTeamContent, type Notice } from "@/lib/crm";
 
@@ -21,50 +22,65 @@ const branchIdByCode: Record<string, string> = { LNX: "laxmi-nagar", MDV: "madhu
 const branchName = (code?: string | null) =>
   code ? (branches.find((b) => b.id === branchIdByCode[code])?.name ?? null) : null;
 
-export async function NoticeBanner() {
-  const notices = (await getNotices()).slice(0, 3);
+/** Live notices as paper notes pinned with a red pin on the hero. Nothing at all is drawn when there are none. */
+export async function NoticeBoard() {
+  const notices = (await getNotices()).slice(0, 2);
   if (notices.length === 0) {
     return null;
   }
   return (
-    <section aria-label="Notices from the gym" className="border-b border-line bg-surface">
-      <ul className={`${wrap} divide-y divide-line`}>
-        {notices.map((n) => {
-          const style = kindStyle[n.kind] ?? kindStyle.INFO;
-          const from = when(n.startsOn);
-          const to = when(n.endsOn);
-          const dates = from && to && from !== to ? `${from} – ${to}` : (from ?? to);
-          const place = branchName(n.location);
-          return (
-            <li key={n.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-start sm:gap-4">
-              <span className={`inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase ${style.className}`}>
-                <Megaphone className="size-3.5" aria-hidden="true" />
-                {style.label}
-              </span>
-              <div className="min-w-0 text-sm leading-relaxed">
-                <p className="font-semibold">
-                  {n.title}
-                  {(dates || place) && (
-                    <span className="ml-2 font-normal text-muted">
-                      {[place, dates].filter(Boolean).join(" · ")}
+    <aside
+      aria-label="Notices from the gym"
+      className="px-5 pt-2 pb-8 sm:px-8 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-6 lg:z-10 lg:px-0 lg:pt-0 lg:pb-0"
+    >
+      <div className="mx-auto flex w-full max-w-[1360px] justify-center lg:justify-end lg:px-10">
+        <ul className="pointer-events-auto flex w-full max-w-sm flex-col gap-6 lg:w-[19rem]">
+          {notices.map((n, i) => {
+            const style = kindStyle[n.kind] ?? kindStyle.INFO;
+            const from = when(n.startsOn);
+            const to = when(n.endsOn);
+            const dates = from && to && from !== to ? `${from} – ${to}` : (from ?? to);
+            const place = branchName(n.location);
+            const tilt = i % 2 === 0 ? -1.6 : 1.4;
+            return (
+              <li
+                key={n.id}
+                className={`note-drop ${i > 0 ? "lg:hidden [@media(min-width:1024px)_and_(min-height:900px)]:block" : ""}`}
+                style={{ "--d": `${900 + i * 250}ms`, "--r0": `${tilt * 5}deg` } as React.CSSProperties}
+              >
+                <div
+                  className="note-sway relative"
+                  style={{ "--r": `${tilt}deg`, "--sd": `${1.8 + i * 0.9}s` } as React.CSSProperties}
+                >
+                  <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 -translate-x-1/2">
+                    <span className="block size-5 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffb4aa_0,#e11d1d_42%,#6e0a0a_100%)] shadow-[0_6px_8px_rgba(0,0,0,0.5),inset_0_-2px_3px_rgba(0,0,0,0.35)]" />
+                  </span>
+                  <div className="relative overflow-hidden rounded-[3px] bg-[linear-gradient(180deg,#fffbf0_0%,#f6ecd0_100%)] px-5 pt-7 pb-5 text-[#1c1917] shadow-[0_18px_30px_-12px_rgba(0,0,0,0.65),0_2px_0_rgba(255,255,255,0.4)_inset] after:absolute after:right-0 after:bottom-0 after:size-7 after:bg-[linear-gradient(135deg,transparent_50%,rgba(0,0,0,0.14)_50%)] after:content-['']">
+                    <span className={`inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-[10px] font-extrabold tracking-[0.16em] uppercase ${style.className}`}>
+                      <Megaphone className="size-3" aria-hidden="true" />
+                      {style.label}
                     </span>
-                  )}
-                </p>
-                {n.body && <p className="mt-0.5 whitespace-pre-line text-foreground/80">{n.body}</p>}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+                    <h3 className="mt-2.5 font-heading text-2xl leading-[1.05] font-semibold tracking-tight">{n.title}</h3>
+                    {n.body && <p className="mt-2 line-clamp-3 text-sm leading-snug whitespace-pre-line text-[#44403c]">{n.body}</p>}
+                    {(dates || place) && (
+                      <p className="mt-3 border-t border-dashed border-[#a8a29e]/70 pt-2 text-xs font-semibold text-[#78716c]">
+                        {[place, dates].filter(Boolean).join(" · ")}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </aside>
   );
 }
 
+/** The photo mosaic inside "A different kind of gym". Shows placeholders until the gym uploads photos. */
 export async function GallerySection() {
   const all = await getGallery();
-  if (all.length === 0) {
-    return null;
-  }
   const tile = (img: (typeof all)[number]): GalleryTile => ({
     thumb: img.urls.thumb,
     medium: img.urls.medium,
@@ -81,21 +97,22 @@ export async function GallerySection() {
       images: [...all.filter((i) => i.location && branchIdByCode[i.location] === b.id).map(tile), ...shared].slice(0, 18),
     }))
     .filter((g) => g.images.length > 0);
-  if (groups.length === 0) {
-    return null;
-  }
   // Only shared photos: no tabs needed.
   const onlyShared = groups.every((g) => g.images.length === shared.length);
   return (
-    <section id="gallery" className={`${wrap} pt-2 pb-16 lg:pb-20`}>
-      <div className="reveal mb-10 lg:mb-12">
-        <SectionLabel>INSIDE NEELKANTH</SectionLabel>
-        <h2 className={heading}>
-          LIFE AT THE <span className={`${serif} text-[0.85em]`}>gym.</span>
-        </h2>
+    <div id="gallery" className="mt-16 lg:mt-24">
+      <div className="reveal mb-8 flex flex-col justify-between gap-3 lg:mb-10 lg:flex-row lg:items-end">
+        <h3 className="font-heading text-4xl leading-none font-semibold tracking-tight uppercase sm:text-5xl">
+          Life at the <span className={`${serif} text-[0.9em]`}>gym.</span>
+        </h3>
+        <p className="text-sm tracking-[0.14em] text-muted uppercase">Inside Neelkanth · both branches</p>
       </div>
-      <GalleryTabs groups={onlyShared ? [{ id: "all", name: "Gallery", images: shared.slice(0, 18) }] : groups} />
-    </section>
+      {groups.length === 0 ? (
+        <GalleryPlaceholder />
+      ) : (
+        <GalleryTabs groups={onlyShared ? [{ id: "all", name: "Gallery", images: shared.slice(0, 18) }] : groups} />
+      )}
+    </div>
   );
 }
 

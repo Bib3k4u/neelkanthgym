@@ -38,7 +38,7 @@ export type Notice = {
 /** The CRM identifies branches by code; the site by slug. */
 const branchCodes: Record<string, string> = { "laxmi-nagar": "LNX", "madhu-vihar": "MDV" };
 
-async function crm<T>(path: string): Promise<T | null> {
+async function crm<T>(path: string, timeoutMs = 6000): Promise<T | null> {
   const base = process.env.CRM_API_URL?.replace(/\/+$/, "");
   const key = process.env.CRM_WEBSITE_KEY;
   if (!base || !key) {
@@ -47,7 +47,7 @@ async function crm<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${base}${path}`, {
       headers: { "X-Website-Key": key, Accept: "application/json" },
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(timeoutMs),
       cache: "no-store",
     });
     return res.ok ? ((await res.json()) as T) : null;
@@ -70,10 +70,12 @@ export async function getGallery(): Promise<GalleryImage[]> {
   return data?.images ?? [];
 }
 
+/**
+ * Notices are read fresh on every visit (not cached) so a notice taken down in the CRM disappears at once.
+ * Call this only inside a <Suspense> boundary.
+ */
 export async function getNotices(): Promise<Notice[]> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
-  const data = await crm<{ notices: Notice[] }>("/api/v1/public/notices");
+  const data = await crm<{ notices: Notice[] }>("/api/v1/public/notices", 3000);
   return data?.notices ?? [];
 }
 
