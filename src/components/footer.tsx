@@ -28,7 +28,7 @@ export function Footer() {
               <MessageCircle className="size-5" />
               WhatsApp us
             </Button>
-            <a href="tel:+919810642646" className="inline-flex items-center gap-2 text-lg font-semibold">
+            <a href="tel:+918800148700" className="inline-flex items-center gap-2 text-lg font-semibold">
               <Phone className="size-5 text-accent-ink" />
               {phone}
             </a>

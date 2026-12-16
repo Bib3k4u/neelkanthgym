@@ -15,12 +15,12 @@ import {
   Sparkles,
   Sunrise,
   Target,
-  UserRound,
   Utensils,
   Rocket,
   Zap,
 } from "lucide-react";
-import { BranchMap, Header, MemberApp, Motion, Programs, ScheduleTabs, TrainerGrid } from "@/components/site-client";
+import { GallerySection, NoticeBanner, TeamSection } from "@/components/crm-sections";
+import { BranchMap, Header, MemberApp, Motion, Programs, ScheduleTabs } from "@/components/site-client";
 import { Footer } from "@/components/footer";
 import { Testimonials } from "@/components/testimonials";
 import {
@@ -38,7 +38,6 @@ import {
   branches,
   phone,
   programs,
-  ownerPhoto,
   siteUrl,
   whatsapp,
 } from "@/lib/gym";
@@ -124,6 +123,7 @@ export default function Home() {
       <Motion />
       <Header />
       <main id="main-content">
+        <NoticeBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -341,51 +341,10 @@ export default function Home() {
               Your team, rep after rep.
             </p>
           </div>
-          <div className="reveal reveal-scale glass mb-10 grid items-center gap-8 rounded-3xl p-5 sm:p-6 md:grid-cols-[280px_1fr] md:gap-10 lg:mb-14 lg:grid-cols-[340px_1fr] lg:p-8">
-            <div className="relative isolate aspect-[2/3] w-full overflow-hidden rounded-2xl border border-line bg-black/30">
-              {ownerPhoto ? (
-                <Image
-                  src={ownerPhoto}
-                  alt="Rajat Kr Sharma, owner of Neelkanth Gym"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 340px"
-                  className="object-cover object-top"
-                />
-              ) : (
-                <>
-                  <span
-                    className="absolute top-6 left-4 font-heading text-[220px] leading-none font-semibold text-foreground/5"
-                    aria-hidden="true"
-                  >
-                    R
-                  </span>
-                  <UserRound
-                    className="absolute inset-x-0 bottom-6 mx-auto size-52 text-foreground/25"
-                    strokeWidth={0.7}
-                    aria-hidden="true"
-                  />
-                  <span className="absolute bottom-4 left-4 text-xs text-muted">
-                    Owner photo coming soon
-                  </span>
-                </>
-              )}
-            </div>
-            <div>
-              <span className="inline-flex rounded-full bg-accent px-4 py-1.5 text-xs font-bold tracking-widest text-ink">
-                OWNER &amp; FOUNDER
-              </span>
-              <h3 className="mt-5 font-heading text-5xl leading-none font-semibold tracking-tight sm:text-6xl">
-                Rajat Kr Sharma
-              </h3>
-              <p className="mt-2 text-sm text-muted">Owner, Neelkanth Gym</p>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
-                A neighbourhood gym with a simple purpose: give you the space,
-                the support, and the confidence to keep getting stronger.
-              </p>
-            </div>
-          </div>
-          <TrainerGrid />
+          <TeamSection />
         </section>
+
+        <GallerySection />
 
         <section
           id="programs"
@@ -709,7 +668,7 @@ export default function Home() {
                     MEMBERSHIPS, HELP & INQUIRIES
                   </h3>
                   <a
-                    href="tel:+919810642646"
+                    href="tel:+918800148700"
                     className="mt-2 block text-2xl font-semibold tracking-tight"
                   >
                     {phone}

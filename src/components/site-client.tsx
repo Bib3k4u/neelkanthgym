@@ -32,7 +32,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { branches, inquiry, navLinks as nav, programs, scheduleByBranch, trainersByBranch } from "@/lib/gym";
+import { branches, inquiry, navLinks as nav, programs, scheduleByBranch, type Trainer } from "@/lib/gym";
 import { Brand, Button, wrap } from "@/components/ui";
 
 const subscribeTheme = (callback: () => void) => {
@@ -814,7 +814,7 @@ function useInView<T extends Element>(threshold = 0.35) {
   return [ref, inView] as const;
 }
 
-export function TrainerGrid() {
+export function TrainerGrid({ trainersByBranch }: { trainersByBranch: Record<string, Trainer[]> }) {
   const [active, setActive] = useState(0);
   const branch = branches[active];
   const trainers = trainersByBranch[branch.id] ?? [];
@@ -918,6 +918,7 @@ export function TrainerGrid() {
                     src={photo}
                     alt={`${name}, ${role ?? "Neelkanth trainer"}`}
                     fill
+                    unoptimized={photo.startsWith("https://")}
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />

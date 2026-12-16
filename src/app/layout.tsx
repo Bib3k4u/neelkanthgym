@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
   title: "Neelkanth Gym | Gym in Laxmi Nagar & Madhu Vihar, Delhi",
   description:
-    "Neelkanth Gym has two branches in Delhi: Laxmi Nagar (near Jagat Ram Park) and Madhu Vihar (Patparganj). Weight training, personal training, group classes, yoga, Zumba, Bollywood & more. Call +91 98106 42646.",
+    "Neelkanth Gym has two branches in Delhi: Laxmi Nagar (near Jagat Ram Park) and Madhu Vihar (Patparganj). Weight training, personal training, group classes, yoga, Zumba, Bollywood & more. Call +91 88001 48700.",
   applicationName: "Neelkanth Gym",
   openGraph: {
     title: "Neelkanth Gym — Built by you. Backed by us.",

@@ -1,5 +1,5 @@
-export const phone = "+91 98106 42646";
-export const whatsapp = "https://wa.me/919810642646";
+export const phone = "+91 88001 48700";
+export const whatsapp = "https://wa.me/918800148700";
 export const inquiry = (message: string) =>
   `${whatsapp}?text=${encodeURIComponent(message)}`;
 export const mapLink =
@@ -275,12 +275,12 @@ export const faqs = [
   {
     question: "How much is a membership?",
     answer:
-      "Contact us on WhatsApp or call +91 98106 42646 for current membership options, personal training packages, and pricing. We’ll help you find an option that fits your goals.",
+      "Contact us on WhatsApp or call +91 88001 48700 for current membership options, personal training packages, and pricing. We’ll help you find an option that fits your goals.",
   },
   {
     question: "Where are you located, and when can I visit?",
     answer:
-      "We have two branches. Laxmi Nagar: M - 122, Near Jagat Ram Park, Laxmi Nagar, New Delhi, Delhi 110092. Madhu Vihar: C-7, Sai Chowk, Madhu Vihar Rd, near FITNEST GYM, Madhu Vihar, I.P. Extension, Patparganj, Delhi 110092. We\u2019re open Monday to Saturday (closed on Sundays): 6:00 AM to 11:00 AM unisex, 11:00 AM to 12:30 PM a special ladies batch, and 5:00 PM to 10:30 PM unisex. Call or WhatsApp +91 98106 42646 to arrange your visit.",
+      "We have two branches. Laxmi Nagar: M - 122, Near Jagat Ram Park, Laxmi Nagar, New Delhi, Delhi 110092. Madhu Vihar: C-7, Sai Chowk, Madhu Vihar Rd, near FITNEST GYM, Madhu Vihar, I.P. Extension, Patparganj, Delhi 110092. We\u2019re open Monday to Saturday (closed on Sundays): 6:00 AM to 11:00 AM unisex, 11:00 AM to 12:30 PM a special ladies batch, and 5:00 PM to 10:30 PM unisex. Call or WhatsApp +91 88001 48700 to arrange your visit.",
   },
   {
     question: "Do you have more than one branch?",

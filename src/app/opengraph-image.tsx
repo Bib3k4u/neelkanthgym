@@ -75,7 +75,7 @@ export default async function OpenGraphImage() {
         }}
       >
         <span>WEIGHTS · PT · GROUP TRAINING · YOGA · ZUMBA</span>
-        <span style={{ color: "#f5d633" }}>+91 98106 42646</span>
+        <span style={{ color: "#f5d633" }}>+91 88001 48700</span>
       </div>
     </div>,
     size,

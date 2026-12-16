@@ -25,7 +25,7 @@ Server-rendered content, HealthClub and FAQ structured data, a social sharing im
 
 Set `NEXT_PUBLIC_SITE_URL` to the actual public origin (for example, `https://your-real-domain.example`) in your deployment environment and rebuild. This sets canonical URLs, the social-image origin, and sitemap entries. Without it, local preview uses localhost for social-image metadata and the sitemap has no domain entry. Do not publish with the example URL.
 
-Opening hours, schedules, membership prices, and precise directions should be confirmed with the owner. These have not been invented; current inquiries go directly to WhatsApp at +91 98106 42646.
+Opening hours, schedules, membership prices, and precise directions should be confirmed with the owner. These have not been invented; current inquiries go directly to WhatsApp at +91 88001 48700.
 
 ## Replace placeholders
 
@@ -36,3 +36,14 @@ Opening hours, schedules, membership prices, and precise directions should be co
 - The footer copyright starts in 2026.
 
 Image generation method and exact prompts are recorded in [docs/imagery.md](docs/imagery.md).
+
+## Content from the gym CRM
+
+The team (owner and coaches), the gallery and notices are managed in the CRM admin console and read here, on the server only, from the CRM API. Set these in the host's environment (Vercel → Settings → Environment Variables):
+
+| Variable | Value |
+| --- | --- |
+| `CRM_API_URL` | `https://api.neelkanthgym.in` |
+| `CRM_WEBSITE_KEY` | the shared key configured as `WEBSITE_API_KEY` on the CRM server |
+
+The key is sent in the `X-Website-Key` header from the server and never reaches the browser. Pages refresh from the CRM about once a minute. If either variable is missing or the CRM cannot be reached, the site falls back to the team in `src/lib/gym.ts` and hides the gallery and notices.

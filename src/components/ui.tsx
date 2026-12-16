@@ -56,14 +56,15 @@ export function SectionLabel({
   number,
   children,
 }: {
-  number: string;
+  number?: string;
   children: ReactNode;
 }) {
   return (
     <div className="glass mb-5 inline-flex items-center gap-3 rounded-full py-2 pr-5 pl-4 text-xs font-semibold tracking-[0.08em] text-foreground/85 sm:text-sm">
       <span className="pulse-dot relative size-2 rounded-full bg-accent" />
       <span>
-        {number} / {children}
+        {number ? `${number} / ` : ""}
+        {children}
       </span>
     </div>
   );
