@@ -814,10 +814,18 @@ function useInView<T extends Element>(threshold = 0.35) {
   return [ref, inView] as const;
 }
 
+/** Both branches, one under the other: Laxmi Nagar first, then Madhu Vihar. */
 export function TrainerGrid({ trainersByBranch }: { trainersByBranch: Record<string, Trainer[]> }) {
-  const [active, setActive] = useState(0);
-  const branch = branches[active];
-  const trainers = trainersByBranch[branch.id] ?? [];
+  return (
+    <div className="space-y-14 lg:space-y-20">
+      {branches.map((b) => (
+        <BranchTrainers key={b.id} branch={b} trainers={trainersByBranch[b.id] ?? []} />
+      ))}
+    </div>
+  );
+}
+
+function BranchTrainers({ branch, trainers }: { branch: (typeof branches)[number]; trainers: Trainer[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(0);
   const [stops, setStops] = useState(1);
@@ -880,24 +888,16 @@ export function TrainerGrid({ trainersByBranch }: { trainersByBranch: Record<str
       onBlur={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
     >
-      <div className="mb-8 flex flex-wrap items-center gap-3" role="tablist" aria-label="Trainer branch">
-        {branches.map((b, i) => (
-          <button
-            key={b.id}
-            role="tab"
-            aria-selected={i === active}
-            onClick={() => setActive(i)}
-            className={`min-h-11 rounded-full border px-5 text-sm font-semibold transition ${i === active ? "border-accent bg-accent text-ink" : "border-line text-muted hover:text-foreground"}`}
-          >
-            {b.name}
-          </button>
-        ))}
-        <span className="text-sm text-muted">{trainers.length} coaches at this branch</span>
+      <div className="mb-8 flex flex-wrap items-end gap-3">
+        <div>
+          <h3 className="font-heading text-3xl leading-none font-semibold tracking-tight uppercase sm:text-4xl">{branch.name}</h3>
+          <p className="mt-2 text-sm text-muted">{trainers.length} coaches at this branch</p>
+        </div>
         <div className="ml-auto flex gap-2">
-          <button aria-label="Previous coaches" onClick={() => slide(-1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-accent hover:text-ink">
+          <button aria-label={`Previous coaches at ${branch.name}`} onClick={() => slide(-1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-accent hover:text-ink">
             <ArrowLeft className="size-5" />
           </button>
-          <button aria-label="Next coaches" onClick={() => slide(1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-accent hover:text-ink">
+          <button aria-label={`Next coaches at ${branch.name}`} onClick={() => slide(1)} className="grid size-11 place-items-center rounded-full border border-line transition hover:bg-accent hover:text-ink">
             <ArrowRight className="size-5" />
           </button>
         </div>
@@ -970,7 +970,7 @@ export function TrainerGrid({ trainersByBranch }: { trainersByBranch: Record<str
         })}
       </div>
       {stops > 1 && (
-        <div className="mt-5 flex justify-center gap-2" aria-label="Coach carousel position">
+        <div className="mt-5 flex justify-center gap-2" aria-label={`${branch.name} coach carousel position`}>
           {Array.from({ length: stops }, (_, i) => (
             <button
               key={i}

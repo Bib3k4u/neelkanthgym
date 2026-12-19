@@ -28,10 +28,13 @@ export async function NoticeBoard() {
   if (notices.length === 0) {
     return null;
   }
+  // Notices are shown in full. On a large screen they float over the hero's right side, so a second note
+  // is only added there when both are short; phones and tablets always show both, stacked above the headline.
+  const compact = notices.every((n) => (n.body?.length ?? 0) <= 90);
   return (
     <aside
       aria-label="Notices from the gym"
-      className="px-5 pt-2 pb-8 sm:px-8 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-6 lg:z-10 lg:px-0 lg:pt-0 lg:pb-0"
+      className="px-5 pt-7 pb-1 sm:px-8 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-6 lg:z-10 lg:px-0 lg:pt-0 lg:pb-0"
     >
       <div className="mx-auto flex w-full max-w-[1360px] justify-center lg:justify-end lg:px-10">
         <ul className="pointer-events-auto flex w-full max-w-sm flex-col gap-6 lg:w-[19rem]">
@@ -45,7 +48,7 @@ export async function NoticeBoard() {
             return (
               <li
                 key={n.id}
-                className={`note-drop ${i > 0 ? "lg:hidden [@media(min-width:1024px)_and_(min-height:900px)]:block" : ""}`}
+                className={`note-drop ${i > 0 ? (compact ? "lg:hidden [@media(min-width:1024px)_and_(min-height:900px)]:block" : "lg:hidden") : ""}`}
                 style={{ "--d": `${900 + i * 250}ms`, "--r0": `${tilt * 5}deg` } as React.CSSProperties}
               >
                 <div
@@ -61,7 +64,7 @@ export async function NoticeBoard() {
                       {style.label}
                     </span>
                     <h3 className="mt-2.5 font-heading text-2xl leading-[1.05] font-semibold tracking-tight">{n.title}</h3>
-                    {n.body && <p className="mt-2 line-clamp-3 text-sm leading-snug whitespace-pre-line text-[#44403c]">{n.body}</p>}
+                    {n.body && <p className="mt-2 text-sm leading-snug break-words whitespace-pre-line text-[#44403c]">{n.body}</p>}
                     {(dates || place) && (
                       <p className="mt-3 border-t border-dashed border-[#a8a29e]/70 pt-2 text-xs font-semibold text-[#78716c]">
                         {[place, dates].filter(Boolean).join(" · ")}

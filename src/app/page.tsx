@@ -149,6 +149,11 @@ export default function Home() {
           <div className="absolute inset-0 -z-10 bg-linear-to-r from-black via-black/75 to-black/20" />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-black via-transparent to-black/40" />
 
+          {/* On phones the notices come first, above the headline; on large screens they pin to the top right. */}
+          <Suspense fallback={null}>
+            <NoticeBoard />
+          </Suspense>
+
           <div className={`${wrap} flex flex-1 items-center py-12 lg:py-6`}>
             <div className="grid w-full items-end gap-12 lg:gap-8 lg:grid-cols-[1.3fr_0.7fr]">
               <div className="hero-fade">
@@ -246,10 +251,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          <Suspense fallback={null}>
-            <NoticeBoard />
-          </Suspense>
 
           <div className="overflow-hidden bg-accent py-3 text-black" aria-hidden="true">
             <div className="marquee font-heading text-2xl font-bold tracking-wide uppercase sm:text-3xl">
